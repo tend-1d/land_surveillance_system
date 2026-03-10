@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+{% block title %}Alert Details | Land Surveillance{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                        <div>
+                            <h2 class="fw-bold mb-1">{{ alert.title }}</h2>
+                            <p class="text-muted mb-0">{{ alert.category }} in {{ alert.aoi.name }}</p>
+                        </div>
+                        <span class="badge bg-warning text-dark">{{ alert.get_status_display }}</span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6"><strong>Severity:</strong> {{ alert.get_severity_display }}</div>
+                        <div class="col-md-6"><strong>Confidence:</strong> {{ alert.confidence_score }}</div>
+                        <div class="col-md-6"><strong>Area:</strong> {{ alert.affected_area_hectares }} ha</div>
+                        <div class="col-md-6"><strong>Detection Date:</strong> {{ alert.detection_date }}</div>
+                        <div class="col-md-6"><strong>Latitude:</strong> {{ alert.latitude }}</div>
+                        <div class="col-md-6"><strong>Longitude:</strong> {{ alert.longitude }}</div>
+                        <div class="col-md-6"><strong>AOI Lens:</strong> {{ alert.aoi.get_lens_display }}</div>
+                        <div class="col-md-6"><strong>Analysis Job:</strong> {{ alert.analysis_job|default:'Manual / Seeded' }}</div>
+                    </div>
+                    <hr>
+                    <p>{{ alert.description|default:'No description provided.' }}</p>
+                    <a target="_blank" class="btn btn-outline-success" href="https://maps.google.com/?q={{ alert.latitude }},{{ alert.longitude }}">Open in Google Maps</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">Verification History</h4>
+                    {% for report in reports %}
+                        <div class="border rounded p-3 mb-3">
+                            <div class="d-flex justify-content-between">
+                                <strong>{{ report.ranger|default:'Unknown Ranger' }}</strong>
+                                <span class="badge bg-secondary">{{ report.get_field_status_display }}</span>
+                            </div>
+                            <p class="mb-2 mt-2">{{ report.ranger_notes }}</p>
+                            {% if report.photo %}
+                                <a href="{{ report.photo.url }}" target="_blank">View uploaded photo</a>
+                            {% endif %}
+                            <div><small class="text-muted">{{ report.verified_at }}</small></div>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted">No field verification submitted yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">Submit Verification</h4>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Field Status</label>
+                            {{ form.field_status }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ranger Notes</label>
+                            {{ form.ranger_notes }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Photo Evidence</label>
+                            {{ form.photo }}
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Save Verification</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

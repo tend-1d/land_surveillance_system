@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block title %}AOIs | Land Surveillance{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">Areas of Interest</h1>
+            <p class="text-muted mb-0">Configured monitoring locations and threshold controls.</p>
+        </div>
+        <a class="btn btn-outline-success" href="/admin/core/areaofinterest/">Manage in Admin</a>
+    </div>
+    <div class="row g-4">
+        {% for aoi in aois %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="fw-bold mb-0">{{ aoi.name }}</h5>
+                        <span class="badge text-bg-success">{{ aoi.get_lens_display }}</span>
+                    </div>
+                    <div class="text-muted small mb-3">{{ aoi.county }}</div>
+                    <p>{{ aoi.description|default:'No description provided.' }}</p>
+                    <div class="small"><strong>Threshold:</strong> {{ aoi.threshold }}</div>
+                    <div class="small"><strong>Coordinates:</strong> {{ aoi.latitude }}, {{ aoi.longitude }}</div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No AOIs configured yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard | Land Surveillance{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">Operations Dashboard</h1>
+            <p class="text-muted mb-0">Monitor AOIs, analysis jobs, and field alerts from one console.</p>
+        </div>
+        <a href="{% url 'run_analysis' %}" class="btn btn-success">Run New Analysis</a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted">AOIs</div><div class="display-6 fw-bold">{{ aoi_total }}</div></div></div></div>
+        <div class="col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted">Alerts</div><div class="display-6 fw-bold">{{ alert_total }}</div></div></div></div>
+        <div class="col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted">Analysis Jobs</div><div class="display-6 fw-bold">{{ job_total }}</div></div></div></div>
+        <div class="col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted">Confirmed Alerts</div><div class="display-6 fw-bold">{{ verified_total }}</div></div></div></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h4 class="fw-bold mb-3">Recent Alerts</h4>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead><tr><th>Alert</th><th>AOI</th><th>Status</th><th></th></tr></thead>
+                            <tbody>
+                                {% for alert in alerts %}
+                                <tr>
+                                    <td>{{ alert.title }}<div class="small text-muted">{{ alert.category }}</div></td>
+                                    <td>{{ alert.aoi.name }}</td>
+                                    <td><span class="badge text-bg-warning">{{ alert.get_status_display }}</span></td>
+                                    <td><a href="{% url 'alert_detail' alert.pk %}" class="btn btn-sm btn-outline-success">Open</a></td>
+                                </tr>
+                                {% empty %}
+                                <tr><td colspan="4" class="text-muted">No alerts available.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h4 class="fw-bold mb-3">Alert Status Mix</h4>
+                    {% for item in status_summary %}
+                        <div class="d-flex justify-content-between py-2 border-bottom">
+                            <span>{{ item.status|title|cut:'_' }}</span>
+                            <strong>{{ item.total }}</strong>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted mb-0">No status data yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h4 class="fw-bold mb-3">Recent Analysis Jobs</h4>
+                    {% for job in recent_jobs %}
+                        <div class="border rounded p-3 mb-3">
+                            <div class="d-flex justify-content-between">
+                                <strong>{{ job.name }}</strong>
+                                <span class="badge text-bg-success">{{ job.get_status_display }}</span>
+                            </div>
+                            <div class="small text-muted">{{ job.aoi.name }} · {{ job.start_date }} to {{ job.end_date }}</div>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted mb-0">No analysis jobs yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

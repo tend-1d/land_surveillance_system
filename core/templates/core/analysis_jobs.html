@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% block title %}Analysis Jobs | Land Surveillance{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">Analysis Jobs</h1>
+            <p class="text-muted mb-0">Track monitoring runs and generated detections.</p>
+        </div>
+        <a href="{% url 'run_analysis' %}" class="btn btn-success">Run Analysis</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Job</th><th>AOI</th><th>Window</th><th>Status</th><th>Analyst</th></tr></thead>
+                    <tbody>
+                        {% for job in jobs %}
+                        <tr>
+                            <td>{{ job.name }}<div class="small text-muted">{{ job.summary|truncatechars:80 }}</div></td>
+                            <td>{{ job.aoi.name }}</td>
+                            <td>{{ job.start_date }} to {{ job.end_date }}</td>
+                            <td><span class="badge text-bg-success">{{ job.get_status_display }}</span></td>
+                            <td>{{ job.executed_by|default:'System' }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="text-muted">No analysis jobs yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

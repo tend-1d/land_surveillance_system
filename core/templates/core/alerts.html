@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% block title %}Alerts | Land Surveillance{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">Alerts</h1>
+            <p class="text-muted mb-0">Review generated detections and route them to verification.</p>
+        </div>
+        <a href="{% url 'run_analysis' %}" class="btn btn-success">Generate Alert</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead><tr><th>Title</th><th>AOI</th><th>Severity</th><th>Status</th><th>Date</th><th></th></tr></thead>
+                    <tbody>
+                    {% for alert in alerts %}
+                        <tr>
+                            <td>{{ alert.title }}<div class="small text-muted">{{ alert.category }}</div></td>
+                            <td>{{ alert.aoi.name }}</td>
+                            <td><span class="badge text-bg-danger">{{ alert.get_severity_display }}</span></td>
+                            <td><span class="badge text-bg-warning">{{ alert.get_status_display }}</span></td>
+                            <td>{{ alert.detection_date }}</td>
+                            <td><a class="btn btn-sm btn-outline-success" href="{% url 'alert_detail' alert.pk %}">View</a></td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="6" class="text-muted">No alerts yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

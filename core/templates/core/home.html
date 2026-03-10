@@ -1,0 +1,119 @@
+{% extends 'core/base.html' %}
+{% block title %}Home | Land Surveillance{% endblock %}
+{% block content %}
+<section class="hero-section text-white py-5">
+    <div class="container py-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-light text-success mb-3">Satellite + AI + Field Verification</span>
+                <h1 class="display-5 fw-bold">AI Powered Land Surveillance System</h1>
+                <p class="lead mt-3">
+                    Monitor forests, water bodies, and agricultural areas using Sentinel-2 driven change detection,
+                    structured alerts, and ranger verification workflows.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-warning btn-lg">Open Dashboard</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-warning btn-lg">Login to Continue</a>
+                    {% endif %}
+                    <a href="/admin/" class="btn btn-outline-light btn-lg">Admin Section</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card shadow-lg border-0 stats-card">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4">System Snapshot</h5>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="metric-box">
+                                    <h3>{{ aoi_count }}</h3>
+                                    <p>Active AOIs</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-box">
+                                    <h3>{{ alert_count }}</h3>
+                                    <p>Total Alerts</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="metric-box">
+                                    <h3>{{ confirmed_count }}</h3>
+                                    <p>Confirmed Cases</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5>Forest Guard</h5>
+                        <p>Track canopy disturbance using NDVI and vegetation stress patterns for hotspots such as Mau Complex and Mt. Kenya.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5>Water Guard</h5>
+                        <p>Monitor water spread and flood anomalies with mNDWI for lakes, riparian zones, and watershed protection.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5>Agri-Guard</h5>
+                        <p>Detect crop moisture stress and unusual land-use shifts using NDMI-driven field intelligence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0">Recent Alerts</h3>
+            {% if user.is_authenticated %}<a href="{% url 'alerts' %}" class="btn btn-outline-success">View All</a>{% endif %}
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead class="table-success">
+                    <tr>
+                        <th>Title</th>
+                        <th>AOI</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for alert in recent_alerts %}
+                    <tr>
+                        <td>{{ alert.title }}</td>
+                        <td>{{ alert.aoi.name }}</td>
+                        <td><span class="badge text-bg-danger-subtle">{{ alert.get_severity_display }}</span></td>
+                        <td>{{ alert.get_status_display }}</td>
+                        <td>{{ alert.confidence_score }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center">No alert data yet. Load sample data from the admin.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

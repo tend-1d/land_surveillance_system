@@ -1,0 +1,37 @@
+{% extends 'core/base.html' %}
+{% block title %}Run Analysis | Land Surveillance{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="fw-bold mb-1">Run Monitoring Analysis</h1>
+                    <p class="text-muted mb-4">This screen simulates a Sentinel-2 monitoring job and creates a sample alert tied to the selected AOI.</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Area of Interest</label>{{ form.aoi }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Job Name</label>{{ form.name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Start Date</label>{{ form.start_date }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">End Date</label>{{ form.end_date }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Summary</label>{{ form.summary }}
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success mt-4">Run and Generate Alert</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
